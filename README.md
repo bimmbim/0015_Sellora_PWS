@@ -35,6 +35,9 @@ Do not run the migration until a separate Supabase project has been supplied. Ne
 - `NVIDIA_API_KEY`: server-only NVIDIA API key
 - `NVIDIA_MODEL`: for example `nvidia/nemotron-3.5-lightning-30b-a3b`
 - `CORS_ORIGIN`: allowed origin
+- `SUPABASE_URL`: Supabase project URL
+- `SUPABASE_SERVICE_ROLE_KEY`: server-only service-role key; never expose it to clients
+- `SUPABASE_STORAGE_BUCKET`: private/public Storage bucket name, default `produk`
 
 Production PostgreSQL SSL is enabled automatically when `NODE_ENV=production`.
 
