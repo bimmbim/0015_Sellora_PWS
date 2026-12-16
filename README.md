@@ -56,6 +56,8 @@ All responses use `{ success, message, data }`; errors use `{ success: false, me
 - 2026-12-27: audited the PHP API and created the isolated Node.js project
 - 2026-12-27: added Sequelize models, PostgreSQL migration, auth, CRUD routes and chatbot foundation
 - 2026-12-27: added transactional order creation, pagination and project documentation
+- 2026-12-27: moved product photos to Supabase Storage and verified a generated PNG upload through the API
+- 2026-12-27: verified owner registration/login, category/product/live-session/order list routes, owner staff creation, staff rekap denial, Swagger and chatbot
 
 ## Diagrams
 
