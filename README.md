@@ -97,7 +97,18 @@ flowchart LR
 
 ## Testing
 
-Current local tests are syntax and dependency checks. Full endpoint tests require the new Supabase database. Chatbot model invocation requires `NVIDIA_API_KEY`.
+Run the full local E2E test against the configured Supabase database:
+
+```powershell
+npm start
+node tests/e2e.js
+```
+
+The test creates uniquely named owner, staff, category, product, session and order records. It covers CRUD and search for the five resources, order update/cancel/insufficient-stock behavior, dependency deletion errors, JPG upload, no-token and invalid-token checks, and staff authorization. It prints the response body when a request fails. Chatbot model invocation requires `NVIDIA_API_KEY`.
+
+## Vercel
+
+`vercel.json` points Vercel to `src/app.js`, which exports the Express app. Static chatbot assets are in `public/` and `/api-docs` is served by the same function. Product files use Supabase Storage because Vercel filesystem storage is not persistent. Configure `POSTGRES_URL`, `JWT_SECRET`, `NVIDIA_API_KEY`, `NVIDIA_MODEL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET`, and `CORS_ORIGIN` in the Vercel project.
 
 ## Deployment
 
