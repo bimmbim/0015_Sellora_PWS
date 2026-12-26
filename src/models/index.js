@@ -1,6 +1,7 @@
 const { Sequelize, DataTypes } = require('sequelize');
+const pg = require('pg');
 const config = require('../config');
-const sequelize = new Sequelize(config.postgresUrl || 'postgres://localhost/sellora', config.sequelizeOptions);
+const sequelize = new Sequelize(config.postgresUrl || 'postgres://localhost/sellora', {...config.sequelizeOptions, dialectModule: pg});
 const User = sequelize.define('User',{id:{type:DataTypes.INTEGER,autoIncrement:true,primaryKey:true},nama:{type:DataTypes.STRING(100),allowNull:false},email:{type:DataTypes.STRING(100),allowNull:false,unique:true},password:{type:DataTypes.STRING,allowNull:false},role:{type:DataTypes.ENUM('owner','staf'),allowNull:false},created_at:{type:DataTypes.DATE,defaultValue:Sequelize.NOW}},{tableName:'users',timestamps:false});
 const RefreshToken=sequelize.define('RefreshToken',{id:{type:DataTypes.INTEGER,autoIncrement:true,primaryKey:true},user_id:{type:DataTypes.INTEGER,allowNull:false},token_hash:{type:DataTypes.STRING,allowNull:false},expires_at:{type:DataTypes.DATE,allowNull:false}},{tableName:'refresh_tokens',timestamps:false});
 const Kategori=sequelize.define('Kategori',{id:{type:DataTypes.INTEGER,autoIncrement:true,primaryKey:true},nama_kategori:{type:DataTypes.STRING(50),allowNull:false,unique:true},deskripsi:DataTypes.STRING(255)},{tableName:'kategori',timestamps:false});
