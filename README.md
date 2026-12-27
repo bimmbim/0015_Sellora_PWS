@@ -23,7 +23,7 @@ Copy-Item .env.example .env
 npm start
 ```
 
-Do not run the migration until a separate Supabase project has been supplied. Never reuse the old MySQL database.
+The migration has been run only against the configured new Supabase database. Never run it against the old MySQL database.
 
 ## Environment variables
 
@@ -49,7 +49,7 @@ All responses use `{ success, message, data }`; errors use `{ success: false, me
 
 ## Migration
 
-`migrations/001-create-schema.sql` is prepared but intentionally not executed. Run it only against the new Supabase database after reviewing it.
+`migrations/001-create-schema.sql` defines the six Sellora tables and was executed against the new Supabase database. Review the migration before using another database.
 
 ## Progress log
 
@@ -109,6 +109,13 @@ The test creates uniquely named owner, staff, category, product, session and ord
 ## Vercel
 
 `vercel.json` points Vercel to `src/app.js`, which exports the Express app. Static chatbot assets are in `public/` and `/api-docs` is served by the same function. Product files use Supabase Storage because Vercel filesystem storage is not persistent. Configure `POSTGRES_URL`, `JWT_SECRET`, `NVIDIA_API_KEY`, `NVIDIA_MODEL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET`, and `CORS_ORIGIN` in the Vercel project.
+
+## Links
+
+- Repository: https://github.com/bimmbim/0015_Sellora_PWS
+- Production URL: [ISI_URL_VERCEL_SETELAH_DEPLOY]
+- API documentation: [ISI_URL_VERCEL_SETELAH_DEPLOY]/api-docs
+- Supabase project: [ISI_LINK_SUPABASE_PROJECT]
 
 ## Deployment
 
