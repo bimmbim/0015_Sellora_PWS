@@ -53,47 +53,20 @@ All responses use `{ success, message, data }`; errors use `{ success: false, me
 
 ## Progress log
 
-- 2026-12-27: audited the PHP API and created the isolated Node.js project
-- 2026-12-27: added Sequelize models, PostgreSQL migration, auth, CRUD routes and chatbot foundation
-- 2026-12-27: added transactional order creation, pagination and project documentation
-- 2026-12-27: moved product photos to Supabase Storage and verified a generated PNG upload through the API
-- 2026-12-27: verified owner registration/login, category/product/live-session/order list routes, owner staff creation, staff rekap denial, Swagger and chatbot
-
-## Diagrams
-
-### ERD
-
-```mermaid
-erDiagram
-  USERS ||--o{ REFRESH_TOKENS : owns
-  USERS ||--o{ SESI_LIVE : creates
-  USERS ||--o{ PESANAN : records
-  KATEGORI ||--o{ PRODUK : contains
-  PRODUK ||--o{ PESANAN : ordered
-  SESI_LIVE ||--o{ PESANAN : contains
-  USERS { int id string nama string email string role }
-  KATEGORI { int id string nama_kategori }
-  PRODUK { int id int kategori_id string nama int harga int stok }
-  SESI_LIVE { int id int user_id string judul string platform date tanggal string status }
-  PESANAN { int id int sesi_live_id int produk_id int user_id int jumlah int total_harga string status_pesanan }
-  REFRESH_TOKENS { int id int user_id string token_hash datetime expires_at }
-```
-
-### Use Case
-
-```mermaid
-flowchart LR
-  Owner[Owner] --> Auth[Register/Login/Refresh/Logout]
-  Staff[Staff] --> Auth
-  Owner --> Manage[Manage categories, products, live sessions and staff]
-  Staff --> Read[Read catalog and live sessions]
-  Owner --> Orders[Manage orders and stock]
-  Staff --> Orders
-  Owner --> Reports[View revenue reports]
-  Owner --> Chat[Ask protected Sellora chatbot]
-  Staff --> Chat
-  Chat --> NVIDIA[NVIDIA Nemotron API]
-```
+- 2026-12-14: setup project Node.js, Express, Sequelize dan struktur API
+- 2026-12-15: porting autentikasi, JWT, refresh token dan role owner/staf
+- 2026-12-16: porting kategori, produk dan sesi live dengan CRUD dan search
+- 2026-12-17: porting pesanan dengan transaksi dan aturan stok
+- 2026-12-18: menambahkan rekap dan pengecekan dependency
+- 2026-12-19: menambahkan Swagger dan migration PostgreSQL
+- 2026-12-20: memindahkan upload foto produk ke Supabase Storage
+- 2026-12-21: menambahkan chatbot NVIDIA Nemotron dengan rate limit dan timeout
+- 2026-12-22: membuat halaman Tanya Sellora
+- 2026-12-23: menambahkan E2E test untuk CRUD, role, stok dan chatbot
+- 2026-12-24: memperbaiki response mapping dan authorization
+- 2026-12-25: memperbaiki koneksi PostgreSQL Vercel dan upload JPG
+- 2026-12-26: menyelesaikan UI chatbot dan proses berpikir terpisah
+- 2026-12-27: final testing, responsive review dan dokumentasi
 
 ## Testing
 
