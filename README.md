@@ -10,12 +10,12 @@ Project ini merupakan porting backend Sellora dari project Mobile App Developmen
 | --- | --- |
 | Nama project | Sellora API |
 | Pemilik | Bima Baraja |
-| NIM | [ISI NIM] |
-| Kelas | [ISI KELAS] |
+| NIM | 20240140015 |
+| Kelas | B |
 | Repository | https://github.com/bimmbim/0015_Sellora_PWS |
-| URL API production | [ISI URL VERCEL]/health |
-| Web Tanya Sellora | [ISI URL VERCEL] |
-| Swagger UI | [ISI URL VERCEL]/api-docs |
+| URL API production | https://0015-sellora-pws-mu.vercel.app/health |
+| Web Tanya Sellora | https://0015-sellora-pws-mu.vercel.app |
+| Swagger UI | https://0015-sellora-pws-mu.vercel.app/api-docs |
 | Database | PostgreSQL melalui Supabase |
 
 ## Teknologi
@@ -294,7 +294,7 @@ http://localhost:3000/api-docs
 URL production:
 
 ```text
-[ISI_URL_VERCEL_SETELAH_DEPLOY]/api-docs
+https://0015-sellora-pws-mu.vercel.app/api-docs
 ```
 
 Swagger mendokumentasikan auth, resource CRUD, upload foto, rekap dan chatbot.
