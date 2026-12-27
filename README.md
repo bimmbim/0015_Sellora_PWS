@@ -47,6 +47,35 @@ Register and login through `/api/auth/register` and `/api/auth/login`. Send the 
 
 All responses use `{ success, message, data }`; errors use `{ success: false, message }`.
 
+## Endpoint list
+
+Public authentication endpoints:
+
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `POST /api/auth/refresh`
+- `POST /api/auth/logout`
+
+Protected resource endpoints:
+
+- `GET|POST /api/kategori`
+- `GET|PUT|DELETE /api/kategori/:id`
+- `GET|POST /api/produk`
+- `GET|PUT|DELETE /api/produk/:id`
+- `POST /api/produk/:id/foto`
+- `GET|POST /api/sesi-live`
+- `GET|PUT|DELETE /api/sesi-live/:id`
+- `GET|POST /api/pesanan`
+- `GET|PUT|DELETE /api/pesanan/:id`
+- `GET|POST /api/staf` (owner only)
+- `GET|PUT|DELETE /api/staf/:id` (owner only)
+- `GET /api/rekap/ringkasan` (owner only)
+- `GET /api/rekap/sesi` (owner only)
+- `GET /api/rekap/produk-terlaris` (owner only)
+- `POST /api/chatbot`
+
+The browser client is the Indonesian `Tanya Sellora` chatbot in `public/`. It uses only login, logout and chatbot API calls, keeps tokens in memory, and renders model output as text.
+
 ## Migration
 
 `migrations/001-create-schema.sql` defines the six Sellora tables and was executed against the new Supabase database. Review the migration before using another database.
