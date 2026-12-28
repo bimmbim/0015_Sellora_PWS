@@ -276,11 +276,9 @@
           appendMessage(currentLog, loading);
           try {
             const result = await request("/chatbot", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text }) });
-            conversation.messages.pop();
             conversation.messages.push({ role: "assistant", text: result.data.reply, thinking: result.data.thinking });
             renderChat();
           } catch (err) {
-            conversation.messages.pop();
             conversation.messages.push({ role: "error", text: err.message });
             renderChat();
           }
