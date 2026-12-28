@@ -260,6 +260,12 @@
         send.textContent = "Kirim";
         meta.append(count, send);
         composer.append(input, meta);
+        input.onkeydown = (event) => {
+          if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+            composer.requestSubmit();
+          }
+        };
         composer.onsubmit = async (event) => {
           event.preventDefault();
           const text = input.value.trim();
