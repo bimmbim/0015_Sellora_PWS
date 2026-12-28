@@ -1,5 +1,4 @@
 (() => {
-  var __defProp = Object.defineProperty;
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __esm = (fn, res, err) => function __init() {
     if (err) throw err[0];
@@ -16,26 +15,9 @@
       throw mod = 0, e;
     }
   };
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
 
   // public/js/api.js
-  var api_exports = {};
-  __export(api_exports, {
-    clearTokens: () => clearTokens,
-    date: () => date,
-    esc: () => esc,
-    getRefresh: () => getRefresh,
-    login: () => login,
-    logout: () => logout,
-    request: () => request,
-    rupiah: () => rupiah,
-    setTokens: () => setTokens,
-    state: () => state
-  });
-  var access, refresh, state, setTokens, clearTokens, getRefresh, request, login, logout, rupiah, date, esc;
+  var access, refresh, state, setTokens, clearTokens, request, login, logout, rupiah, esc;
   var init_api = __esm({
     "public/js/api.js"() {
       access = "";
@@ -51,7 +33,6 @@
         refresh = "";
         state.user = null;
       };
-      getRefresh = () => refresh;
       request = async (path, options = {}) => {
         const headers = { ...options.headers || {} };
         if (access) headers.Authorization = `Bearer ${access}`;
@@ -73,7 +54,6 @@
       login = (email, password) => request("/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
       logout = () => fetch("/api/auth/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: refresh }) });
       rupiah = (value) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(value) || 0);
-      date = (id) => id ? new Intl.DateTimeFormat("id-ID", { dateStyle: "medium" }).format(new Date(id)) : "";
       esc = (value) => String(value ?? "");
     }
   });
@@ -103,7 +83,7 @@
         const i = document.createElement(type === "textarea" ? "textarea" : "input");
         i.name = name;
         i.value = value ?? "";
-        i.type = type === "textarea" ? "text" : type;
+        if (type !== "textarea") i.type = type;
         i.required = required;
         l.append(i);
         return l;
@@ -257,6 +237,14 @@
   }
   async function orders(root) {
     root.innerHTML = "";
+    const sessionStrip = document.createElement("section");
+    sessionStrip.className = "panel session-strip";
+    const sessionTitle = document.createElement("h3");
+    sessionTitle.textContent = "Sesi live aktif";
+    const sessionMeta = document.createElement("p");
+    sessionMeta.textContent = "Pilih sesi saat mencatat pesanan agar stok dan omzet tercatat tepat.";
+    sessionStrip.append(sessionTitle, sessionMeta);
+    root.append(sessionStrip);
     const filter = document.createElement("div");
     filter.className = "toolbar";
     const search = field("Cari pembeli", "search");
@@ -569,7 +557,7 @@
             m.textContent = q;
             body.append(m);
             try {
-              const r = await (await Promise.resolve().then(() => (init_api(), api_exports))).request("/chatbot", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: q }) });
+              const r = await request("/chatbot", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: q }) });
               const a = document.createElement("div");
               a.className = "chat-message";
               a.textContent = r.data.reply;
