@@ -289,11 +289,23 @@
         $("root").replaceChildren(root);
         input.focus();
       }
+      function renderMessageText(container, text) {
+        String(text ?? "").split("\n").forEach((line, index) => {
+          line.split(/(\*\*.*?\*\*)/g).forEach((part) => {
+            if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+              const strong = document.createElement("strong");
+              strong.textContent = part.slice(2, -2);
+              container.append(strong);
+            } else container.append(document.createTextNode(part));
+          });
+          if (index < String(text ?? "").split("\n").length - 1) container.append(document.createElement("br"));
+        });
+      }
       function appendMessage(log, message) {
         const article = document.createElement("article");
         article.className = `message ${message.role}`;
         const body = document.createElement("div");
-        body.textContent = message.text;
+        renderMessageText(body, message.text);
         article.append(body);
         if (message.role === "assistant") {
           const actions = document.createElement("div");
